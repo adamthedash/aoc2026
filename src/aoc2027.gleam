@@ -1,29 +1,44 @@
 import argv
 import day1
+import day2
+import gleam/int
+import gleam/io
+import shared
+
+pub type Data {
+  Example
+  Real
+}
 
 pub fn main() {
   let args = argv.load().arguments
 
+  let part = case args {
+    [_, "1", ..] -> shared.One
+    [_, "2", ..] -> shared.Two
+    _ -> panic
+  }
+  let data = case args {
+    [_, _, "ex"] -> Example
+    [_, _] -> Real
+    _ -> panic
+  }
+  let assert [day, ..] = args
+
   let data_file =
-    case args {
-      [day, _, "ex"] -> "data/day" <> day <> "_ex.txt"
-      [day, _] -> "data/day" <> day <> ".txt"
-      _ -> panic
+    case data {
+      Example -> "data/day" <> day <> "_ex.txt"
+      Real -> "data/day" <> day <> ".txt"
     }
     |> echo
 
-  let load_data = case args {
-    ["1", ..] -> day1.load_data
-    _ -> panic
-  }
+  let answer =
+    data_file
+    |> case day {
+      "1" -> day1.pipeline(part)
+      "2" -> day2.pipeline(part)
+      _ -> panic
+    }
 
-  let process = case args {
-    ["1", "1", ..] -> day1.run_a
-    ["1", "2", ..] -> day1.run_b
-    _ -> panic
-  }
-
-  let answer = data_file |> load_data |> process
-
-  echo answer
+  io.println(int.to_string(answer))
 }

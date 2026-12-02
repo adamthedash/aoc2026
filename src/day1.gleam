@@ -1,12 +1,11 @@
-import argv
 import gleam/dict
 import gleam/int
 import gleam/list
-import gleam/option
 import gleam/string
+import shared.{type Part}
 import simplifile
 
-pub fn load_data(filename: String) -> List(Int) {
+fn load_data(filename: String) -> List(Int) {
   // IO
   let assert Ok(contents) = simplifile.read(filename)
 
@@ -20,17 +19,9 @@ pub fn load_data(filename: String) -> List(Int) {
   nums
 }
 
-pub fn run_a(nums: List(Int)) -> Int {
+fn a(nums: List(Int)) -> Int {
   // Counting
-  let counts =
-    list.fold(nums, dict.new(), fn(acc, num) {
-      dict.upsert(acc, num, fn(count) {
-        case count {
-          option.Some(x) -> x + 1
-          option.None -> 1
-        }
-      })
-    })
+  let counts = shared.count(nums)
 
   // Most common 3
   let answer =
@@ -44,17 +35,9 @@ pub fn run_a(nums: List(Int)) -> Int {
   answer
 }
 
-pub fn run_b(nums: List(Int)) -> Int {
+fn b(nums: List(Int)) -> Int {
   // Counting
-  let counts =
-    list.fold(nums, dict.new(), fn(acc, num) {
-      dict.upsert(acc, num, fn(count) {
-        case count {
-          option.Some(x) -> x + 1
-          option.None -> 1
-        }
-      })
-    })
+  let counts = shared.count(nums)
 
   // Most common 3
   let answer =
@@ -66,4 +49,11 @@ pub fn run_b(nums: List(Int)) -> Int {
     |> int.product
 
   answer
+}
+
+pub fn pipeline(part: Part) -> fn(String) -> Int {
+  case part {
+    shared.One -> fn(file) { file |> load_data |> a }
+    shared.Two -> fn(file) { file |> load_data |> b }
+  }
 }
