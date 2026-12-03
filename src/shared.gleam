@@ -18,3 +18,14 @@ pub fn count(items: List(t)) -> Dict(t, Int) {
     })
   })
 }
+
+pub fn enumerate(items: List(t)) -> List(#(t, Int)) {
+  items |> list.index_map(fn(x, i) { #(x, i) })
+}
+
+pub fn split_once(items: List(t)) -> Result(#(t, List(t)), Nil) {
+  case items |> list.first(), items |> list.rest() {
+    Ok(first), Ok(rest) -> Ok(#(first, rest))
+    _, _ -> Error(Nil)
+  }
+}

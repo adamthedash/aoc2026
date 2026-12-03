@@ -5,10 +5,8 @@ import gleam/option
 import gleam/result
 import gleam/string
 import shared.{type Part}
-import simplifile
 
-pub fn load_data(filename: String) -> List(String) {
-  let assert Ok(contents) = simplifile.read(filename)
+pub fn prep_data(contents: String) -> List(String) {
   contents |> string.trim |> string.to_graphemes
 }
 
@@ -103,7 +101,7 @@ pub fn b(program: List(String)) -> Int {
 
 pub fn pipeline(part: Part) -> fn(String) -> Int {
   case part {
-    shared.One -> fn(file) { file |> load_data |> a }
-    shared.Two -> fn(file) { file |> load_data |> b }
+    shared.One -> fn(file) { file |> prep_data |> a }
+    shared.Two -> fn(file) { file |> prep_data |> b }
   }
 }

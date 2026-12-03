@@ -3,12 +3,8 @@ import gleam/int
 import gleam/list
 import gleam/string
 import shared.{type Part}
-import simplifile
 
-fn load_data(filename: String) -> List(Int) {
-  // IO
-  let assert Ok(contents) = simplifile.read(filename)
-
+fn prep_data(contents: String) -> List(Int) {
   // Parsing
   let nums =
     contents
@@ -53,7 +49,7 @@ fn b(nums: List(Int)) -> Int {
 
 pub fn pipeline(part: Part) -> fn(String) -> Int {
   case part {
-    shared.One -> fn(file) { file |> load_data |> a }
-    shared.Two -> fn(file) { file |> load_data |> b }
+    shared.One -> fn(file) { file |> prep_data |> a }
+    shared.Two -> fn(file) { file |> prep_data |> b }
   }
 }

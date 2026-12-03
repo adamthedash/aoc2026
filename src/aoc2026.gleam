@@ -1,9 +1,11 @@
 import argv
 import day1
 import day2
+import day3
 import gleam/int
 import gleam/io
 import shared
+import simplifile
 
 pub type Data {
   Example
@@ -25,18 +27,20 @@ pub fn main() {
   }
   let assert [day, ..] = args
 
-  let data_file =
+  let assert Ok(data) =
     case data {
       Example -> "data/day" <> day <> "_ex.txt"
       Real -> "data/day" <> day <> ".txt"
     }
     |> echo
+    |> simplifile.read()
 
   let answer =
-    data_file
+    data
     |> case day {
       "1" -> day1.pipeline(part)
       "2" -> day2.pipeline(part)
+      "3" -> day3.pipeline(part)
       _ -> panic
     }
 
