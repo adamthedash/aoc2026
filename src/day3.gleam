@@ -141,7 +141,7 @@ fn check_recursive(
   }
 }
 
-fn b(grid: Input) -> Int {
+fn b(_grid: Input) -> Int {
   // From top-left, search for top-right in 0-45 degree down. i.e. offset x >= offset y
   // If offset y > pos x, it'll be invalid - bottom-left will be out of area
 
