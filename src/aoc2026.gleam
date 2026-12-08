@@ -3,6 +3,7 @@ import day1
 import day2
 import day3
 import day4
+import day5
 import gleam/int
 import gleam/io
 import shared
@@ -43,6 +44,7 @@ pub fn main() {
       "2" -> day2.pipeline(part)
       "3" -> day3.pipeline(part)
       "4" -> day4.pipeline(part)
+      "5" -> day5.pipeline(part)
       _ -> panic
     }
 
